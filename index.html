@@ -78,7 +78,7 @@ dialog.team-dialog::backdrop{background:rgba(10,25,16,.55)}
 .dlg-head p{margin:2px 0 0;color:var(--muted);font-size:15px}
 .dlg-x{margin-left:auto;align-self:flex-start;flex:none;font:inherit;font-size:26px;line-height:1;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .dlg-x:hover{background:var(--surface)}
-.dlg-body{padding:20px 24px 28px;display:grid;gap:22px}
+.dlg-body{padding:20px 24px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .dlg-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--surface)}
 .dlg-body h4{margin:0 0 6px;font-size:17px;color:var(--green-d)}
 .dlg-body p{margin:0;color:var(--muted)}
@@ -282,6 +282,15 @@ dialog.lg-dialog{width:min(1120px,calc(100vw - 32px))}
 dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 @media (max-width:520px){.mx-g{grid-template-columns:1fr}}
 
+.venue{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.evx .venue{margin-top:14px}
+.venue-logo{width:64px;height:64px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}
+.venue-tx{flex:1 1 220px;min-width:0}
+.venue-tx small{display:block;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.venue-tx b{display:block;margin:2px 0}
+.venue-tx span{display:block}
+.venue-tx em{display:block;margin-top:6px;color:var(--green-d);font-style:normal;font-weight:600}
+.venue .btn.sm{margin-top:0;text-decoration:none}
 .lg-poster{display:block;width:100%;height:auto;border-radius:14px}
 .lg-top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 .lg-top p{margin:0}.lg-top a{color:var(--green-d)}
@@ -307,7 +316,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 .po-go b{display:block;font-size:16px;letter-spacing:.02em}.po-go small{display:block;font-size:13px;opacity:.9}
 .po-ball{font-size:28px;display:inline-block;animation:vbb 1.4s ease-in-out infinite}
 .po-x{position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;font-size:18px;line-height:1;padding:0 0 2px}
-@media (max-width:860px){.lg-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.lg-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.popout{bottom:calc(16px + env(safe-area-inset-bottom,0px))}.po-go{padding:10px 16px 10px 14px}.po-ball{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.po-ball,.watch:hover .vb{animation:none}.popout,.popout.show{transition:none}}
 .pr-rounds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -591,6 +600,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
       <p>Registracija telefonu <a href="tel:+37067617381">+370 676 17381</a> arba paštu <a href="mailto:maisiagalossportas@gmail.com">maisiagalossportas@gmail.com</a></p>
       <div><a href="#" class="lg-sched" id="lg-sched">Tvarkaraštis</a></div>
     </div>
+    <div id="lg-venue"></div>
     <div><h4>Komandos</h4><ol class="lg-teams" id="lg-teams"></ol></div>
     <div class="pr"><h4>Rungtynių prognozė</h4>
       <div class="pr-sel">
@@ -607,7 +617,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
   </div>
 </dialog>
 <dialog class="team-dialog sc-dialog" id="sc-dialog" aria-labelledby="sc-title">
-  <div class="dlg-head"><div><h3 id="sc-title">MIX Tinklinio lygos tvarkaraštis</h3><p>3-asis sezonas · 2026 m. gruodžio 5 d. – 2027 m. kovo 13 d.</p></div><button type="button" class="dlg-x" id="sc-close" aria-label="Uždaryti">&times;</button></div>
+  <div class="dlg-head"><div><h3 id="sc-title">MIX Tinklinio lygos tvarkaraštis</h3><p>3-asis sezonas · 2026 m. gruodžio 5 d. – 2027 m. balandžio 10 d.</p></div><button type="button" class="dlg-x" id="sc-close" aria-label="Uždaryti">&times;</button></div>
   <div class="dlg-body" id="sc-body"></div>
 </dialog>
 <aside class="popout" id="popout" aria-label="MIX lyga"><button type="button" class="po-x" id="po-x" aria-label="Uždaryti">&times;</button><button type="button" class="po-go" id="po-go"><span class="po-ball" aria-hidden="true">🏐</span><span><b>Stebėk MIX LYGĄ</b><small>3 sezonas · gruodžio 5 d.</small></span></button></aside>
@@ -790,17 +800,23 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
   var CATS={tin:['Tinklinis','#17803e'],kre:['Krepšinis','#b3261e'],fut:['Futbolas','#2f5f8f'],bend:['Bendruomenė','#7a4fb5']};
   /* Renginiai. Pridėkite naują eilutę: data (MMMM-MM-DD), pavadinimas, kategorija (tin, kre, fut, bend), laikas, vieta, aprašymas. */
   /* MIX lygos tvarkaraštis. Eilutė: [pradžia, pabaiga, 1 komanda, 2 komanda] */
-  window.MIXSCHED=[{d:'2026-12-05',r:1,t:1,note:"STARTAS · MONOLITO pradeda vėliau",g:[["11:00", "12:00", "ERIKA", "VIENO SETO ŽAIDĖJAI"], ["12:00", "13:00", "DREAM TEAM", "SK AVE.KO."], ["13:00", "14:00", "ERIKA", "DREAM TEAM"]]},
-    {d:'2026-12-12',r:1,t:2,note:"",g:[["11:00", "12:00", "VIENO SETO ŽAIDĖJAI", "DREAM TEAM"], ["12:00", "13:00", "ERIKA", "SK AVE.KO."], ["13:00", "14:00", "VIENO SETO ŽAIDĖJAI", "SK AVE.KO."]]},
-    {d:'2026-12-19',r:1,t:3,note:"Šventinė pertrauka: 2026 m. gruodžio 26 d. – 2027 m. sausio 9 d.",g:[["11:00", "12:00", "ERIKA", "SUDERVĖ"], ["12:00", "13:00", "VIENO SETO ŽAIDĖJAI", "SUDERVĖ"]]},
-    {d:'2027-01-09',r:1,t:4,note:"MONOLITO prisijungia",g:[["11:00", "12:00", "MONOLITO", "ERIKA"], ["12:00", "13:00", "MONOLITO", "VIENO SETO ŽAIDĖJAI"], ["13:00", "14:00", "SK AVE.KO.", "SUDERVĖ"]]},
-    {d:'2027-01-16',r:1,t:5,note:"",g:[["11:00", "12:00", "MONOLITO", "DREAM TEAM"], ["12:00", "13:00", "MONOLITO", "SK AVE.KO."], ["13:00", "14:00", "DREAM TEAM", "SUDERVĖ"], ["14:00", "15:00", "MONOLITO", "SUDERVĖ"]]},
-    {d:'2027-01-23',r:2,t:1,note:"",g:[["11:00", "12:00", "MONOLITO", "ERIKA"], ["12:00", "13:00", "VIENO SETO ŽAIDĖJAI", "DREAM TEAM"], ["13:00", "14:00", "SK AVE.KO.", "SUDERVĖ"]]},
-    {d:'2027-01-30',r:2,t:2,note:"",g:[["11:00", "12:00", "DREAM TEAM", "SK AVE.KO."], ["12:00", "13:00", "MONOLITO", "VIENO SETO ŽAIDĖJAI"], ["13:00", "14:00", "ERIKA", "SUDERVĖ"]]},
-    {d:'2027-02-06',r:2,t:3,note:"",g:[["11:00", "12:00", "MONOLITO", "SK AVE.KO."], ["12:00", "13:00", "ERIKA", "DREAM TEAM"], ["13:00", "14:00", "VIENO SETO ŽAIDĖJAI", "SUDERVĖ"]]},
-    {d:'2027-02-20',r:2,t:4,note:"",g:[["11:00", "12:00", "ERIKA", "SK AVE.KO."], ["12:00", "13:00", "MONOLITO", "DREAM TEAM"], ["13:00", "14:00", "DREAM TEAM", "SUDERVĖ"]]},
-    {d:'2027-02-27',r:2,t:5,note:"",g:[["11:00", "12:00", "VIENO SETO ŽAIDĖJAI", "SK AVE.KO."], ["12:00", "13:00", "MONOLITO", "SUDERVĖ"], ["13:00", "14:00", "ERIKA", "VIENO SETO ŽAIDĖJAI"]]},
-    {d:'2027-03-13',fin:1,note:'',g:[['11:00','12:00','Lentelės 1–4 vietų komandos',''],['12:00','13:00','Lentelės 2–3 vietų komandos',''],['13:00','14:00','Žaidimas dėl 3–4 turnyro vietos',''],['14:00','15:00','Žaidimas dėl 1–2 turnyro vietos','']]}];
+ window.MIXSCHED=[
+  {d:'2026-12-05',r:1,t:1,note:"STARTAS",g:[["11:00","12:00","ERIKA","VIENO SETO ŽAIDĖJAI"],["12:00","13:00","SK AVE.KO.","SUDERVĖ"],["13:00","14:00","SK AVE.KO.","KIPSTA"],["14:00","15:00","DREAM TEAM","SIFO"]]},
+  {d:'2026-12-12',r:1,t:2,note:"SK AVE.KO. nežaidžia",g:[["11:00","12:00","VIENO SETO ŽAIDĖJAI","SUDERVĖ"],["12:00","13:00","SIFO","KIPSTA"],["13:00","14:00","ERIKA","SIFO"]]},
+  {d:'2026-12-19',r:1,t:3,note:"Šventinė pertrauka: 2026 m. gruodžio 26 d. – 2027 m. sausio 9 d.",g:[["11:00","12:00","VIENO SETO ŽAIDĖJAI","SK AVE.KO."],["12:00","13:00","ERIKA","KIPSTA"],["13:00","14:00","DREAM TEAM","SUDERVĖ"],["14:00","15:00","SUDERVĖ","SIFO"]]},
+  {d:'2027-01-09',r:1,t:4,note:"MONOLITO sugrįžta",g:[["11:00","12:00","MONOLITO","SK AVE.KO."],["12:00","13:00","DREAM TEAM","KIPSTA"],["13:00","14:00","MONOLITO","VIENO SETO ŽAIDĖJAI"],["14:00","15:00","VIENO SETO ŽAIDĖJAI","SIFO"]]},
+  {d:'2027-01-16',r:1,t:5,note:"",g:[["11:00","12:00","SK AVE.KO.","SIFO"],["12:00","13:00","SUDERVĖ","KIPSTA"],["13:00","14:00","MONOLITO","ERIKA"],["14:00","15:00","MONOLITO","DREAM TEAM"]]},
+  {d:'2027-01-23',r:1,t:6,note:"",g:[["11:00","12:00","ERIKA","SK AVE.KO."],["12:00","13:00","MONOLITO","SUDERVĖ"],["13:00","14:00","MONOLITO","SIFO"],["14:00","15:00","VIENO SETO ŽAIDĖJAI","DREAM TEAM"]]},
+  {d:'2027-01-30',r:1,t:7,note:"",g:[["11:00","12:00","DREAM TEAM","SK AVE.KO."],["12:00","13:00","VIENO SETO ŽAIDĖJAI","KIPSTA"]]},
+  {d:'2027-02-06',r:1,t:8,note:"",g:[["11:00","12:00","MONOLITO","KIPSTA"],["12:00","13:00","ERIKA","DREAM TEAM"],["13:00","14:00","ERIKA","SUDERVĖ"],["14:00","15:00","MONOLITO","DREAM TEAM"]]},
+  {d:'2027-02-20',r:2,t:1,note:"SUDERVĖ nežaidžia",g:[["10:00","11:00","SIFO","KIPSTA"],["11:00","12:00","MONOLITO","SK AVE.KO."],["12:00","13:00","MONOLITO","ERIKA"],["13:00","14:00","DREAM TEAM","SIFO"],["14:00","15:00","ERIKA","VIENO SETO ŽAIDĖJAI"]]},
+  {d:'2027-02-27',r:2,t:2,note:"",g:[["10:00","11:00","MONOLITO","SIFO"],["11:00","12:00","SK AVE.KO.","KIPSTA"],["12:00","13:00","MONOLITO","SUDERVĖ"],["13:00","14:00","ERIKA","SK AVE.KO."],["14:00","15:00","VIENO SETO ŽAIDĖJAI","SUDERVĖ"]]},
+  {d:'2027-03-13',r:2,t:3,note:"",g:[["11:00","12:00","SK AVE.KO.","SIFO"],["12:00","13:00","DREAM TEAM","KIPSTA"],["13:00","14:00","ERIKA","SUDERVĖ"],["14:00","15:00","MONOLITO","VIENO SETO ŽAIDĖJAI"]]},
+  {d:'2027-03-20',r:2,t:4,note:"",g:[["10:00","11:00","VIENO SETO ŽAIDĖJAI","DREAM TEAM"],["11:00","12:00","SUDERVĖ","KIPSTA"],["12:00","13:00","DREAM TEAM","SK AVE.KO."],["13:00","14:00","ERIKA","DREAM TEAM"],["14:00","15:00","VIENO SETO ŽAIDĖJAI","SIFO"]]},
+  {d:'2027-03-27',r:2,t:5,note:"",g:[["10:00","11:00","SK AVE.KO.","SUDERVĖ"],["11:00","12:00","ERIKA","KIPSTA"],["12:00","13:00","VIENO SETO ŽAIDĖJAI","KIPSTA"],["13:00","14:00","ERIKA","SIFO"],["14:00","15:00","MONOLITO","DREAM TEAM"]]},
+  {d:'2027-04-03',r:2,t:6,note:"",g:[["10:00","11:00","VIENO SETO ŽAIDĖJAI","DREAM TEAM"],["11:00","12:00","VIENO SETO ŽAIDĖJAI","SK AVE.KO."],["12:00","13:00","DREAM TEAM","SUDERVĖ"],["13:00","14:00","MONOLITO","KIPSTA"],["14:00","15:00","SUDERVĖ","SIFO"]]},
+  {d:'2027-04-10',fin:1,note:'',g:[['11:00','12:00','Lentelės 1–4 vietų komandos',''],['12:00','13:00','Lentelės 2–3 vietų komandos',''],['13:00','14:00','Žaidimas dėl 3–4 turnyro vietos',''],['14:00','15:00','Žaidimas dėl 1–2 turnyro vietos','']]}
+];
   var D='Daugiau informacijos bus pateikta Facebooke.';
   var E=[
     {date:'2026-11-08',title:'MSTR – VDA',cat:'tin',desc:D},
@@ -877,6 +893,15 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
     r.appendChild(el('time',null,x.t));r.appendChild(mm);box.appendChild(r);
     return box;
   }
+  var VENUE={name:'Vilniaus r. Maišiagalos kun. Juzefo Obrembskio gimnazija',addr:'Mokyklos g. 22, Maišiagala, 14243 Vilniaus r. sav.',note:'Įėjimas iš pagrindinio kelio pusės, šalia pėsčiųjų perėjos.',logo:'images/foto-035.webp'};
+  function venueNode(){
+    var v=el('div','venue'),im=el('img','venue-logo'),tx=el('div','venue-tx');
+    im.src=VENUE.logo;im.alt=VENUE.name;im.loading='lazy';
+    tx.appendChild(el('small',null,'Varžybų žaidimo adresas'));tx.appendChild(el('b',null,VENUE.name));tx.appendChild(el('span',null,VENUE.addr));tx.appendChild(el('em',null,VENUE.note));
+    var a=el('a','btn sm','Kaip nuvykti?');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(VENUE.addr);a.target='_blank';a.rel='noopener noreferrer';
+    v.appendChild(im);v.appendChild(tx);v.appendChild(a);return v;
+  }
+  window.MIXVENUE=venueNode;
   function show(evs){
     body.textContent='';
     evs.forEach(function(ev,i){
@@ -884,7 +909,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
       a.style.setProperty('--ev',c[1]);if(i){a.classList.add('sep')}
       a.appendChild(el('span','evtag',c[0]));a.appendChild(el('h3','evt',ev.title));
       [['Data',rng(ev)],['Laikas',ev.time],['Vieta',ev.place]].forEach(function(r){if(r[1]){dl.appendChild(el('dt',null,r[0]));dl.appendChild(el('dd',null,r[1]))}});
-      a.appendChild(dl);if(ev.fut){a.appendChild(futDay(ev.fut))}else if(ev.mix&&window.MIXDAY){a.appendChild(window.MIXDAY(ev.mix))}else if(ev.fr){a.appendChild(frDay(ev.fr))}else{a.appendChild(el('p',null,ev.desc))}
+      a.appendChild(dl);if(ev.fut){a.appendChild(futDay(ev.fut))}else if(ev.mix&&window.MIXDAY){a.appendChild(window.MIXDAY(ev.mix));a.appendChild(venueNode())}else if(ev.fr){a.appendChild(frDay(ev.fr))}else{a.appendChild(el('p',null,ev.desc))}
       var bt=el('div','evbtn');var f=el('a','btn sm','Facebook grupė');f.href='https://www.facebook.com/groups/1352681309700929/';f.target='_blank';f.rel='noopener noreferrer';bt.appendChild(f);if(ev.fut){var mi=el('a','btn sm','Daugiau informacijos');mi.href=FKURL;mi.target='_blank';mi.rel='noopener noreferrer';bt.appendChild(mi);var fl=el('a','btn sm','Susisiekti dėl dalyvavimo');fl.href='#kontaktai';fl.addEventListener('click',function(){dlg.close()});bt.appendChild(fl);a.appendChild(bt);body.appendChild(a);return}if(ev.mix){var sb=el('button','btn sm','Visas tvarkaraštis');sb.type='button';sb.addEventListener('click',function(){dlg.close();if(window.MIXSC){window.MIXSC()}});bt.appendChild(sb)}var l=el('a','btn sm','Susisiekti dėl dalyvavimo');l.href='#kontaktai';l.addEventListener('click',function(){dlg.close()});bt.appendChild(l);a.appendChild(bt);
       body.appendChild(a);
     });
@@ -1103,13 +1128,14 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
   var $=function(i){return document.getElementById(i)};
   function el(t,c,x){var n=document.createElement(t);if(c){n.className=c}if(x!=null){n.textContent=x}return n}
   /* Komandos. Logotipui pridėkite: logo:'data:image/webp;base64,...' */
-  var TEAMS=[{n:'MONOLITO',logo:'images/foto-103.webp'},{n:'ERIKA',logo:'images/foto-104.webp'},{n:'VIENO SETO ŽAIDĖJAI',logo:'images/foto-105.webp'},{n:'DREAM TEAM',logo:'images/foto-106.webp'},{n:'SK AVE.KO.',logo:'images/foto-107.webp'},{n:'SUDERVĖ',logo:'images/foto-108.webp'}];
+  var TEAMS=[{n:'MONOLITO',logo:'images/foto-103.webp'},{n:'ERIKA',logo:'images/foto-104.webp'},{n:'VIENO SETO ŽAIDĖJAI',logo:'images/foto-105.webp'},{n:'DREAM TEAM',logo:'images/foto-106.webp'},{n:'SK AVE.KO.',logo:'images/foto-107.webp'},{n:'SUDERVĖ',logo:'images/foto-108.webp'},{n:'KIPSTA',logo:'images/kipsta.webp'},{n:'SIFO',logo:'images/sifo.webp'}];
   /* Rezultatai: {a:'MONOLITO',b:'ERIKA',score:'2:0',pa:3,pb:0,wa:50,wb:38} (pa, pb – taškai; wa, wb – laimėti padavimai) */
   var MATCHES=[];
   var d=$('lg-dialog'),po=$('popout');
   function slot(t){var s=el('span','tlogo');s.setAttribute('aria-hidden','true');if(t.logo){var i=el('img');i.src=t.logo;i.alt='';s.appendChild(i)}return s}
   function named(){return TEAMS.map(function(t,i){return {t:t,i:i}}).filter(function(x){return x.t.n})}
   function teams(){
+    var vn=$('lg-venue');if(vn&&window.MIXVENUE&&!vn.firstChild){vn.appendChild(window.MIXVENUE())}
     var ol=$('lg-teams');ol.textContent='';
     TEAMS.forEach(function(t,i){var li=el('li');li.appendChild(el('span','num',(i+1)+'.'));li.appendChild(slot(t));li.appendChild(el('span',null,t.n||'–'));ol.appendChild(li)});
   }
@@ -1251,6 +1277,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
   function fmtD(k){var a=k.split('-');return a[0]+' m. '+['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'][+a[1]-1]+' '+(+a[2])+' d.'}
   function schedOpen(){
     var b=$('sc-body');b.textContent='';var last=0;
+    if(window.MIXVENUE){var vw=el('div');vw.style.marginBottom='18px';vw.appendChild(window.MIXVENUE());b.appendChild(vw)}
     window.MIXSCHED.forEach(function(x){
       var rr=x.fin?3:x.r;
       if(rr!==last){last=rr;b.appendChild(el('h3','sc-rt',rr===1?'1 ratas':rr===2?'2 ratas':'Atkrentamosios – finalas (TOP 4)'))}
