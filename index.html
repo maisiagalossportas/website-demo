@@ -310,6 +310,10 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 .lg-t td.diag{background:var(--surface);color:var(--muted)}
 .lg-t td.nm .tlogo,.lg-t th.rowh .tlogo{display:inline-grid;vertical-align:middle;margin-right:8px;width:26px;height:26px;border-width:1px}
 .lg-rule{font-size:13px;margin:8px 0 0!important}
+.lg-rules{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px}
+.lg-rules h5{margin:0 0 8px;font-size:15px;color:var(--green-d)}
+.lg-rules ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--muted)}
+.lg-rules b{color:var(--ink)}
 .popout{position:fixed;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:30;transform:translateX(110%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s .5s}
 .popout.show{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
 .po-go{display:flex;align-items:center;gap:12px;font:inherit;text-align:left;cursor:pointer;border:0;background:var(--green);color:var(--on-green);padding:14px 22px 14px 18px;border-radius:16px 0 0 16px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
@@ -340,13 +344,13 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 .pr-note{font-size:12.5px;color:var(--muted);margin:10px 0 0!important}
 .pr-chip{display:inline-block;font-size:13px;font-weight:700;color:var(--green-d);background:var(--hero);padding:3px 11px;border-radius:999px}
 @media (max-width:560px){.pr-top{grid-template-columns:1fr 1fr}.pr-mid{grid-column:1/-1;order:-1}}
-.pr-sel{display:grid;grid-template-columns:minmax(160px,.6fr) minmax(220px,1.4fr);gap:12px;margin-bottom:12px}
+.pr-sel{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(190px,.9fr) minmax(240px,1.6fr);gap:12px;margin-bottom:12px}
 .pr-sel label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
 .pr-sel select{font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;width:100%}
 .pr-sel select:disabled{opacity:.6;cursor:not-allowed}
 .pr-hint{margin:0 0 4px!important;color:var(--muted);font-size:14.5px}
 .pr-card:empty{display:none}
-@media (max-width:560px){.pr-sel{grid-template-columns:1fr}}
+@media (max-width:760px){.pr-sel{grid-template-columns:1fr}}
 .dd-wrap{display:flex;flex-direction:column;gap:4px}
 .dd-lab{font-size:13px;font-weight:700;color:var(--muted)}
 .dd{position:relative}
@@ -360,6 +364,52 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 .dd-list li:hover,.dd-list li:focus-visible{background:var(--hero);color:var(--green-d);outline:none}
 .dd-list li.sel{background:var(--green);color:var(--on-green)}
 .dd-list .tlogo{width:30px;height:30px;border-width:1px}
+.pr-next{margin:10px 0 18px}
+.pr-next:empty{display:none}
+.pr-nh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px}
+.pr-nh b{font-size:16px;color:var(--green-d)}.pr-nh span{color:var(--muted);font-size:14px}
+.pr-nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pr-nc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font:inherit;text-align:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer}
+.pr-nc:hover,.pr-nc[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.pr-nc .pr-side{gap:4px;font-size:14px}.pr-nc .pr-side .tlogo{width:46px;height:46px}
+.pr-nc .pr-pc{font-size:18px}
+.pr-nc .pr-mid small{font-size:12px}.pr-nc .pr-mid b{font-size:26px}
+.pr-nc .pr-tm{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.pr-nc .pr-fav{grid-column:1/-1;font-size:13.5px;font-weight:700;color:var(--green-d)}
+.pr-ncard{margin-top:12px}
+.pr-own{margin:6px 0 10px;font-size:15px;color:var(--green-d)}
+.pbp{margin-top:8px}
+.pbp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;margin:12px 0 16px}
+.pbp-m{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14.5px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:center}
+.pbp-m:hover{border-color:var(--green)}
+.pbp-m[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.pbp-m .mx-t{justify-content:flex-start}.pbp-m .mx-t:last-child{justify-content:flex-end}
+.pbp-m .tlogo{width:32px;height:32px;border-width:1px}
+.pbp-m b{font-size:18px;color:var(--green-d);white-space:nowrap}
+.pbp-view:empty{display:none}
+.pbp-card{background:#16212b;color:#e8eef4;border-radius:16px;padding:18px 18px 8px}
+.pbp-top{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:6px}
+.pbp-team{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.pbp-team:last-child{justify-content:flex-end;text-align:right}
+.pbp-team .tlogo{width:44px;height:44px;border:0;background:#fff}
+.pbp-score{display:flex;align-items:center;gap:8px;font-size:30px;font-weight:800}
+.pbp-score span{min-width:44px;text-align:center;border-radius:10px;padding:2px 8px;color:#fff}
+.pbp-meta{color:#9fb1c2;font-size:13.5px;margin:0 0 10px;text-align:center}
+.pbp-set{border-top:1px solid #2b3a48;padding:12px 0}
+.pbp-sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px;font-size:14px;color:#9fb1c2}
+.pbp-sh b{color:#fff;font-size:15px}
+.pbp-scroll{overflow-x:auto;padding-bottom:6px}
+.pbp-tl{display:grid;grid-template-columns:auto;grid-auto-flow:column;grid-template-rows:auto 2px auto;align-items:center;gap:3px 2px;width:max-content;padding-right:4px}
+.pbp-fin{grid-row:1;width:42px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:19px;font-weight:800;color:#fff;margin-right:8px}
+.pbp-fin.b{grid-row:3}
+.pbp-line{grid-row:2;height:2px;background:#5d7387;align-self:stretch}
+.pbp-c{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#fff}
+.pbp-c.b{grid-row:3}.pbp-c.a{grid-row:1}
+.pbp-c.to{border-radius:50%;font-size:11px;background:transparent!important;box-shadow:inset 0 0 0 2px var(--c)}
+.pbp-c.unk{grid-row:1/4;width:auto;padding:0 8px;background:#2b3a48;color:#9fb1c2;font-weight:600;font-size:12px;height:auto;align-self:stretch;border-radius:8px}
+.pbp-facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:#9fb1c2}
+.pbp-facts b{color:#fff}
+.pbp-leg{font-size:12.5px;color:#9fb1c2;margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -605,15 +655,22 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
     <div class="pr"><h4>Rungtynių prognozė</h4>
       <div class="pr-sel">
         <div class="dd-wrap"><span class="dd-lab">Ratas</span><div class="dd" id="dd-round"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Pasirinkite ratą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div>
-        <div class="dd-wrap"><span class="dd-lab">Pasirinkto rato varžybos</span><div class="dd" id="dd-match"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="dd-val">Pirmiausia pasirinkite ratą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div>
+        <div class="dd-wrap"><span class="dd-lab">Turas</span><div class="dd" id="dd-tour"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="dd-val">Pirmiausia pasirinkite ratą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div>
+        <div class="dd-wrap"><span class="dd-lab">Turo varžybos</span><div class="dd" id="dd-match"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="dd-val">Pirmiausia pasirinkite turą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div>
       </div>
-      <p class="pr-hint" id="pr-hint">Pasirinkite ratą ir varžybas, kad pamatytumėte prognozę.</p>
+      <p class="pr-hint" id="pr-hint">Pasirinkite ratą, turą ir varžybas, kad pamatytumėte prognozę.</p>
       <div class="pr-card" id="pr-card" aria-live="polite"></div>
     </div>
     <div class="lg-grid">
       <div><h4>Turnyrinė lentelė</h4><div class="tbl-wrap" id="lg-cross"></div></div>
-      <div><h4>Taškai ir vietos</h4><div class="tbl-wrap" id="lg-stand"></div><p class="lg-rule">Esant vienodam taškų skaičiui aukščiau eina komanda, turinti daugiau laimėtų padavimų.</p><p class="lg-rule">Trečio (papildomo) seto taškai nesumuojami.</p></div>
+      <div><h4>Taškai ir vietos</h4><div class="tbl-wrap" id="lg-stand"></div><div class="lg-rules"><h5>Kaip skaičiuojama</h5><ul>
+<li><b>Turnyriniai taškai:</b> pergalė – 2 taškai, pralaimėjimas – 1 taškas, neatvykusi komanda – 0 taškų.</li>
+<li><b>Vienodas taškų skaičius:</b> aukščiau eina komanda, turinti daugiau laimėtų padavimų.</li>
+<li><b>Laimėti padavimai</b> sumuojami tik iš 1 ir 2 seto. Trečio (papildomo) seto padavimai nesumuojami.</li>
+<li><b>Riba – 25:</b> jei sete surinkta daugiau nei 25 taškai, sumuojama tik iki 25. Pvz., setas baigėsi 27:25 – abiem komandoms įskaitoma po 25; setas 28:30 – taip pat po 25.</li>
+</ul></div></div>
     </div>
+    <div class="pbp" id="pbp"><h4>Rungtynių eiga</h4><p class="pr-hint">Pasirinkite rungtynes ir pažiūrėkite, kaip keitėsi rezultatas: kiekvienas langelis – vienas laimėtas padavimas, eilės tvarka iš kairės į dešinę.</p><div class="pbp-list" id="pbp-list"></div><div class="pbp-view" id="pbp-view" aria-live="polite"></div></div>
   </div>
 </dialog>
 <dialog class="team-dialog sc-dialog" id="sc-dialog" aria-labelledby="sc-title">
@@ -1129,8 +1186,30 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
   function el(t,c,x){var n=document.createElement(t);if(c){n.className=c}if(x!=null){n.textContent=x}return n}
   /* Komandos. Logotipui pridėkite: logo:'data:image/webp;base64,...' */
   var TEAMS=[{n:'MONOLITO',logo:'images/foto-103.webp'},{n:'ERIKA',logo:'images/foto-104.webp'},{n:'VIENO SETO ŽAIDĖJAI',logo:'images/foto-105.webp'},{n:'DREAM TEAM',logo:'images/foto-106.webp'},{n:'SK AVE.KO.',logo:'images/foto-107.webp'},{n:'SUDERVĖ',logo:'images/foto-108.webp'},{n:'KIPSTA',logo:'images/kipsta.webp'},{n:'SIFO',logo:'images/sifo.webp'}];
-  /* Rezultatai: {a:'MONOLITO',b:'ERIKA',score:'2:0',pa:3,pb:0,wa:50,wb:38} (pa, pb – taškai; wa, wb – laimėti padavimai) */
-  var MATCHES=[];
+  /* Rezultatai. Eilutė: {r:ratas,d:'MMMM-MM-DD',a:'1 komanda',b:'2 komanda',sets:[[a taškai,b taškai],...]}.
+     Jei komanda neatvyko: {r:1,d:'...',a:'...',b:'...',neatvyko:'komandos pavadinimas'}.
+     Turnyriniai taškai, rezultatas ir laimėti padavimai skaičiuojami automatiškai:
+     pergalė – 2 tšk., pralaimėjimas – 1 tšk., neatvykimas – 0 tšk.;
+     padavimai sumuojami tik iš 1 ir 2 seto, kiekviename sete ne daugiau nei 25. */
+  var MATCHES=[
+    {r:1,d:'2026-12-05',a:'ERIKA',b:'VIENO SETO ŽAIDĖJAI',sets:[[25,14],[25,10]],start:'11:02',dur:28,sdur:[13,13],
+      pbp:['bbabaabaaaaaaaaabbbaabbaaabbbaaaaaba?','aabaaabbaabaabaaaaaabababaaabaaabaa']},
+    {r:1,d:'2026-12-05',a:'SK AVE.KO.',b:'SUDERVĖ',sets:[[18,25],[27,25],[18,16]],start:'12:02',dur:53,sdur:[17,19,12],
+      pbp:['aababbabbabbabbbaaaabbbbabbAabbabbbaaabbbaab','bababbabaabbbabbbaaaaaabaababbaaabababbbabbababaabaa','aabbababbbaabbaabaaBbbababbaaababaa']},
+    {r:1,d:'2026-12-05',a:'SK AVE.KO.',b:'KIPSTA',sets:[[25,8],[25,21]],start:'13:13',dur:30,sdur:[10,17],
+      pbp:['aaaaaabaaaababaaaaaaababaaabaabba','abbaabbabaaaababaabbabaabbaabbabbAbaaababbabaaa']},
+    {r:1,d:'2026-12-05',a:'DREAM TEAM',b:'SIFO',sets:[[25,19],[25,12]],start:'14:01',dur:30,sdur:[16,12],
+      pbp:['baaaabbabbbabbabaaaabaababaabaaaababbaabbaba','aabaabaaaaababbaaababaaaaaabbbaaababa']}
+  ];
+  /* Rungtynių eiga (pbp): kiekvienam setui eilutė, kur a – taškas 1 komandai, b – taškas 2 komandai,
+     A / B – minutės pertraukėlė (1 / 2 komandos), ? – likusi seto dalis nežinoma. */
+  var CAP=25;
+  MATCHES.forEach(function(m){
+    if(m.neatvyko){var bw=m.neatvyko===m.a;m.score=bw?'0:2':'2:0';m.pa=bw?0:2;m.pb=bw?2:0;m.wa=0;m.wb=0;return}
+    var x=0,y=0,wa=0,wb=0;
+    (m.sets||[]).forEach(function(s,i){if(s[0]>s[1]){x++}else if(s[1]>s[0]){y++}if(i<2){wa+=Math.min(s[0],CAP);wb+=Math.min(s[1],CAP)}});
+    m.score=x+':'+y;m.pa=x>y?2:1;m.pb=y>x?2:1;m.wa=wa;m.wb=wb;
+  });
   var d=$('lg-dialog'),po=$('popout');
   function slot(t){var s=el('span','tlogo');s.setAttribute('aria-hidden','true');if(t.logo){var i=el('img');i.src=t.logo;i.alt='';s.appendChild(i)}return s}
   function named(){return TEAMS.map(function(t,i){return {t:t,i:i}}).filter(function(x){return x.t.n})}
@@ -1190,7 +1269,8 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
     });
     if(hp){p=0.7*p+0.3*(hw+1)/(hp+2)}
     var pw=Math.max(p,1-p),n=Math.min(A.pl,B.pl);
-    return {p:p,A:A,B:B,hp:hp,hw:hw,W:W,lost:Math.min(W-1,Math.round((1-pw)*2*(W-1))),win:Math.abs(p-0.5)<0.03?null:(p>0.5?a:b),conf:n<2?'Maža':(n<5?'Vidutinė':'Didesnė')};
+    var close=Math.abs(p-0.5)<0.03,da=(A.sf-A.sa)-(B.sf-B.sa),win=p>0.5?a:(p<0.5?b:(da<0?b:a));
+    return {p:p,A:A,B:B,hp:hp,hw:hw,W:W,close:close,lost:close?W-1:Math.min(W-1,Math.round((1-pw)*2*(W-1))),win:win,conf:n<2?'Maža':(n<5?'Vidutinė':'Didesnė')};
   }
   function card(a,b){
     var box=$('pr-card'),pl=played(a,b);box.textContent='';
@@ -1207,7 +1287,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
     mid.appendChild(el('small',null,'Prognozuojamas rezultatas'));mid.appendChild(el('b',null,sc));
     top.appendChild(side(a,pa));top.appendChild(mid);top.appendChild(side(b,100-pa));box.appendChild(top);
     var bar=el('div','pr-bar'),x=el('span'),y=el('span');x.style.width=pa+'%';y.style.width=(100-pa)+'%';bar.appendChild(x);bar.appendChild(y);box.appendChild(bar);
-    box.appendChild(el('p','pr-win',r.win?'Prognozuojama nugalėtoja: '+r.win.n:'Jėgos lygios – per mažai duomenų aiškiai prognozei'));
+    box.appendChild(el('p','pr-win','Prognozuojama nugalėtoja: '+r.win.n+(r.close?' (labai lygios jėgos)':'')));
     var ul=el('ul','pr-facts');
     if(r.A.pl+r.B.pl===0){ul.appendChild(el('li',null,'Dar nėra sužaistų rungtynių, todėl prognozė 50 / 50. Po pirmųjų rezultatų ji pradės keistis.'))}
     else{
@@ -1239,21 +1319,80 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
     return S;
   }
   var RATOPT=[{v:'0',t:'Pirmas ratas'},{v:'1',t:'Antras ratas'}];
-  var ddR=mkdd('dd-round','Pasirinkite ratą',function(){pred()}),ddM=mkdd('dd-match','Pasirinkite varžybas',function(){pred()});
+  var ddR=mkdd('dd-round','Pasirinkite ratą',function(){pred()}),ddT=mkdd('dd-tour','Pasirinkite turą',function(){pred()}),ddM=mkdd('dd-match','Pasirinkite varžybas',function(){pred()});
+  function tours(r){return window.MIXSCHED.filter(function(x){return !x.fin&&x.r===r})}
   function pred(){
     var box=$('pr-card'),hint=$('pr-hint'),r=ddR.v;
     box.textContent='';
-    if(r===''){ddM.set([],'Pirmiausia pasirinkite ratą');ddM.dis(true);ddM.r=null;hint.hidden=false;return}
-    prR=+r;var P=pairs();
-    if(ddM.r!==r){ddM.set(P.map(function(pr,i){return {v:String(i),t:pr[0].n+' – '+pr[1].n,l:pr}}),'Pasirinkite varžybas');ddM.r=r;ddM.dis(!P.length)}
+    if(r===''){ddT.set([],'Pirmiausia pasirinkite ratą');ddT.dis(true);ddT.r=null;ddM.set([],'Pirmiausia pasirinkite turą');ddM.dis(true);ddM.r=null;hint.hidden=false;return}
+    prR=+r;var TT=tours(prR+1);
+    if(ddT.r!==r){ddT.set(TT.map(function(x,i){return {v:String(i),t:x.t+' turas · '+fmtD(x.d)}}),'Pasirinkite turą');ddT.r=r;ddT.dis(!TT.length);ddM.r=null}
+    if(ddT.v===''){ddM.set([],'Pirmiausia pasirinkite turą');ddM.dis(true);ddM.r=null;hint.hidden=false;return}
+    var x=TT[+ddT.v],G=x.g.filter(function(g){return g[3]}).map(function(g){return [tByName(g[2]),tByName(g[3]),g[0]+'–'+g[1]]}),key=r+'/'+ddT.v;
+    if(ddM.r!==key){ddM.set(G.map(function(g,i){return {v:String(i),t:g[2]+'  '+g[0].n+' – '+g[1].n,l:[g[0],g[1]]}}),'Pasirinkite varžybas');ddM.r=key;ddM.dis(!G.length)}
     if(ddM.v===''){hint.hidden=false;return}
-    hint.hidden=true;card(P[+ddM.v][0],P[+ddM.v][1]);
+    hint.hidden=true;card(G[+ddM.v][0],G[+ddM.v][1]);
+  }
+  var PCOL=['#17803e','#2f6fb5'];
+  function tByName(n){var t=null;TEAMS.forEach(function(x){if(x.n===n){t=x}});return t||{n:n}}
+  function pbpList(){
+    var L=$('pbp-list'),V=$('pbp-view');L.textContent='';V.textContent='';
+    var M=MATCHES.filter(function(m){return m.sets});
+    if(!M.length){L.appendChild(el('p','cal-empty','Sužaistų rungtynių dar nėra.'));return}
+    M.forEach(function(m){
+      var b=el('button','pbp-m');b.type='button';b.setAttribute('aria-pressed','false');
+      [m.a,m.b].forEach(function(n,k){var w=el('span','mx-t');if(k){w.appendChild(el('span',null,n));w.appendChild(slot(tByName(n)))}else{w.appendChild(slot(tByName(n)));w.appendChild(el('span',null,n))}if(k){b.appendChild(el('b',null,m.score.replace(':',' : ')))}b.appendChild(w)});
+      b.addEventListener('click',function(){L.querySelectorAll('.pbp-m').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});pbpShow(m)});
+      L.appendChild(b);
+    });
+  }
+  function pbpShow(m){
+    var V=$('pbp-view'),c=el('div','pbp-card'),top=el('div','pbp-top'),sc=m.score.split(':');V.textContent='';
+    function team(n,k){var d=el('div','pbp-team');var lg=slot(tByName(n)),nm=el('span',null,n);if(k){d.appendChild(nm);d.appendChild(lg)}else{d.appendChild(lg);d.appendChild(nm)}return d}
+    var mid=el('div','pbp-score'),x=el('span',null,sc[0]),y=el('span',null,sc[1]);x.style.background=PCOL[0];y.style.background=PCOL[1];
+    mid.appendChild(x);mid.appendChild(document.createTextNode('–'));mid.appendChild(y);
+    top.appendChild(team(m.a,0));top.appendChild(mid);top.appendChild(team(m.b,1));c.appendChild(top);
+    var d=m.d.split('-'),meta=[d[0]+' m. '+['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'][+d[1]-1]+' '+(+d[2])+' d.'];
+    if(m.start){meta.push('pradžia '+m.start)}if(m.dur){meta.push('trukmė '+m.dur+' min.')}
+    c.appendChild(el('p','pbp-meta',meta.join(' · ')));
+    c.appendChild(el('p','pbp-leg','Viršutinė eilutė – '+m.a+', apatinė – '+m.b+'. Skaičius langelyje – komandos taškų skaičius po to padavimo. „T“ – minutės pertraukėlė.'));
+    m.sets.forEach(function(s,i){
+      var box=el('div','pbp-set'),h=el('div','pbp-sh'),seq=(m.pbp&&m.pbp[i])||'';
+      h.appendChild(el('b',null,(i+1)+' setas'));h.appendChild(el('span',null,s[0]+' : '+s[1]));
+      if(m.sdur&&m.sdur[i]){h.appendChild(el('span',null,m.sdur[i]+' min.'))}
+      box.appendChild(h);
+      var sw=el('div','pbp-scroll'),tl=el('div','pbp-tl'),fa=el('div','pbp-fin',String(s[0])),fb=el('div','pbp-fin b',String(s[1]));
+      fa.style.background=PCOL[0];fb.style.background=PCOL[1];tl.appendChild(fa);tl.appendChild(fb);
+      var pa=0,pb=0,run=0,runT='',best=[0,''],lead=[0,0],toA=0,toB=0,col=1,cut='';fa.style.gridColumn=fb.style.gridColumn='1';
+      seq.split('').forEach(function(ch){
+        var q;
+        col++;if(ch==='?'){q=el('div','pbp-c unk','…');q.style.gridColumn=String(col);cut=pa+' : '+pb;q.title='Seto pabaiga nuotraukoje nematoma';tl.appendChild(q);return}
+        if(ch==='A'||ch==='B'){var k=ch==='A'?0:1;q=el('div','pbp-c to '+(k?'b':'a'),'T'+(k?++toB:++toA));q.style.setProperty('--c',PCOL[k]);q.style.color=PCOL[k];q.title='Pertraukėlė';q.style.gridColumn=String(col);tl.appendChild(q);return}
+        var A=ch==='a';if(A){pa++}else{pb++}
+        q=el('div','pbp-c '+(A?'a':'b'),String(A?pa:pb));q.style.background=PCOL[A?0:1];q.title=pa+' : '+pb;q.style.gridColumn=String(col);tl.appendChild(q);
+        if(runT===ch){run++}else{runT=ch;run=1}if(run>best[0]){best=[run,ch]}
+        if(pa-pb>lead[0]){lead[0]=pa-pb}if(pb-pa>lead[1]){lead[1]=pb-pa}
+      });
+      var ln=el('div','pbp-line');ln.style.gridColumn='2 / '+(col+1);tl.appendChild(ln);
+      sw.appendChild(tl);box.appendChild(sw);
+      if(seq){
+        var f=el('ul','pbp-facts');
+        function li(lab,val){var x=el('li');x.appendChild(document.createTextNode(lab+': '));x.appendChild(el('b',null,val));f.appendChild(x)}
+        li('Ilgiausia serija',(best[1]==='a'?m.a:m.b)+' – '+best[0]+' iš eilės');
+        if(lead[0]){li('Didžiausia '+m.a+' persvara','+'+lead[0])}
+        if(lead[1]){li('Didžiausia '+m.b+' persvara','+'+lead[1])}
+        if(toA||toB){li('Pertraukėlės',m.a+' '+toA+', '+m.b+' '+toB)}
+        box.appendChild(f);
+      }
+      c.appendChild(box);
+    });
+    V.appendChild(c);
   }
   function hidePo(){po.classList.remove('show')}
   function open(){
     var g=window.CAT&&window.CAT.items.filter(function(x){return x.league})[0];
     if(g){$('lg-poster').src=g.photos[0]}
-    teams();cross();stand();ddR.set(RATOPT,'Pasirinkite ratą');ddM.r=null;pred();hidePo();
+    teams();cross();stand();pbpList();ddR.set(RATOPT,'Pasirinkite ratą');ddM.r=null;pred();hidePo();
     if(d.showModal){d.showModal()}else{d.setAttribute('open','')}
   }
   var sc=$('lg-sched'),sd=$('sc-dialog');
