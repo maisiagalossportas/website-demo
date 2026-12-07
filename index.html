@@ -379,37 +379,36 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 .pr-ncard{margin-top:12px}
 .pr-own{margin:6px 0 10px;font-size:15px;color:var(--green-d)}
 .pbp{margin-top:8px}
-.pbp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;margin:12px 0 16px}
-.pbp-m{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14.5px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:center}
-.pbp-m:hover{border-color:var(--green)}
-.pbp-m[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
-.pbp-m .mx-t{justify-content:flex-start}.pbp-m .mx-t:last-child{justify-content:flex-end}
-.pbp-m .tlogo{width:32px;height:32px;border-width:1px}
-.pbp-m b{font-size:18px;color:var(--green-d);white-space:nowrap}
 .pbp-view:empty{display:none}
-.pbp-card{background:#16212b;color:#e8eef4;border-radius:16px;padding:18px 18px 8px}
-.pbp-top{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:6px}
-.pbp-team{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.pbp-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px 4px}
+.pbp-top{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.pbp-team{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;line-height:1.2}
 .pbp-team:last-child{justify-content:flex-end;text-align:right}
-.pbp-team .tlogo{width:44px;height:44px;border:0;background:#fff}
-.pbp-score{display:flex;align-items:center;gap:8px;font-size:30px;font-weight:800}
-.pbp-score span{min-width:44px;text-align:center;border-radius:10px;padding:2px 8px;color:#fff}
-.pbp-meta{color:#9fb1c2;font-size:13.5px;margin:0 0 10px;text-align:center}
-.pbp-set{border-top:1px solid #2b3a48;padding:12px 0}
-.pbp-sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px;font-size:14px;color:#9fb1c2}
-.pbp-sh b{color:#fff;font-size:15px}
-.pbp-scroll{overflow-x:auto;padding-bottom:6px}
-.pbp-tl{display:grid;grid-template-columns:auto;grid-auto-flow:column;grid-template-rows:auto 2px auto;align-items:center;gap:3px 2px;width:max-content;padding-right:4px}
-.pbp-fin{grid-row:1;width:42px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:19px;font-weight:800;color:#fff;margin-right:8px}
+.pbp-team .tlogo{width:34px;height:34px;border:1px solid var(--line);background:#fff}
+.pbp-score{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:800}
+.pbp-score span{min-width:32px;text-align:center;border-radius:8px;padding:1px 6px;color:#fff}
+.pbp-set{border-top:1px solid var(--line);padding:8px 0}
+.pbp-sh{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.pbp-sh b{color:var(--green-d);font-size:14px}
+.pbp-scroll{overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--green) var(--line)}
+.pbp-scroll::-webkit-scrollbar{height:8px}
+.pbp-scroll::-webkit-scrollbar-track{background:var(--line);border-radius:999px}
+.pbp-scroll::-webkit-scrollbar-thumb{background:var(--green);border-radius:999px;border:2px solid var(--line)}
+.pbp-scroll::-webkit-scrollbar-thumb:hover{background:var(--green-d)}
+.pbp-tl{display:grid;grid-template-columns:auto;grid-auto-flow:column;grid-template-rows:auto 2px auto;align-items:center;gap:2px;width:max-content;padding-right:4px}
+.pbp-fin{grid-row:1;width:32px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;margin-right:6px}
 .pbp-fin.b{grid-row:3}
-.pbp-line{grid-row:2;height:2px;background:#5d7387;align-self:stretch}
-.pbp-c{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#fff}
+.pbp-line{grid-row:2;height:2px;background:var(--line);align-self:stretch}
+.pbp-c{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff}
 .pbp-c.b{grid-row:3}.pbp-c.a{grid-row:1}
-.pbp-c.to{border-radius:50%;font-size:11px;background:transparent!important;box-shadow:inset 0 0 0 2px var(--c)}
-.pbp-c.unk{grid-row:1/4;width:auto;padding:0 8px;background:#2b3a48;color:#9fb1c2;font-weight:600;font-size:12px;height:auto;align-self:stretch;border-radius:8px}
-.pbp-facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:#9fb1c2}
-.pbp-facts b{color:#fff}
-.pbp-leg{font-size:12.5px;color:#9fb1c2;margin:4px 0 10px}
+.pbp-c.to{border-radius:50%;font-size:9px;background:transparent!important;box-shadow:inset 0 0 0 2px var(--c)}
+.pbp-c.unk{grid-row:1/4;width:auto;padding:0 6px;background:var(--line);color:var(--muted);font-weight:600;font-size:11px;height:auto;align-self:stretch;border-radius:6px}
+.pbp-facts{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--muted)}
+.pbp-facts b{color:var(--ink)}
+.pbp-meta{color:var(--muted);font-size:13px!important;margin:4px 0 2px!important;text-align:center}
+.pbp-leg{font-size:12px!important;color:var(--muted);margin:0 0 6px!important;text-align:center}
+.pbp-top>*{min-width:0}.pbp-team span{overflow-wrap:anywhere}
+@media (max-width:560px){.pbp-card{padding:10px 10px 4px}.pbp-team{font-size:13px;gap:6px}.pbp-team .tlogo{width:28px;height:28px}.pbp-score{font-size:17px;gap:4px}.pbp-score span{min-width:26px}}
 </style>
 </head>
 <body>
@@ -670,7 +669,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 <li><b>Riba – 25:</b> jei sete surinkta daugiau nei 25 taškai, sumuojama tik iki 25. Pvz., setas baigėsi 27:25 – abiem komandoms įskaitoma po 25; setas 28:30 – taip pat po 25.</li>
 </ul></div></div>
     </div>
-    <div class="pbp" id="pbp"><h4>Rungtynių eiga</h4><p class="pr-hint">Pasirinkite rungtynes ir pažiūrėkite, kaip keitėsi rezultatas: kiekvienas langelis – vienas laimėtas padavimas, eilės tvarka iš kairės į dešinę.</p><div class="pbp-list" id="pbp-list"></div><div class="pbp-view" id="pbp-view" aria-live="polite"></div></div>
+    <div class="pbp" id="pbp"><h4>Rungtynių eiga</h4><div class="pr-sel"><div class="dd-wrap"><span class="dd-lab">Ratas</span><div class="dd" id="dd-pr"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Pasirinkite ratą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div><div class="dd-wrap"><span class="dd-lab">Turas</span><div class="dd" id="dd-pt"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="dd-val">Pirmiausia pasirinkite ratą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div><div class="dd-wrap"><span class="dd-lab">Rungtynės</span><div class="dd" id="dd-pm"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="dd-val">Pirmiausia pasirinkite turą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div></div><p class="pr-hint" id="pbp-hint">Pasirinkite ratą, turą ir rungtynes, kad pamatytumėte žaidimo eigą.</p><div class="pbp-view" id="pbp-view" aria-live="polite"></div></div>
   </div>
 </dialog>
 <dialog class="team-dialog sc-dialog" id="sc-dialog" aria-labelledby="sc-title">
@@ -1335,16 +1334,25 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
   }
   var PCOL=['#17803e','#2f6fb5'];
   function tByName(n){var t=null;TEAMS.forEach(function(x){if(x.n===n){t=x}});return t||{n:n}}
+  function findM(x,g){var f=null;MATCHES.forEach(function(m){if(m.d===x.d&&((m.a===g[2]&&m.b===g[3])||(m.a===g[3]&&m.b===g[2]))){f=m}});return f}
+  var ddPR,ddPT,ddPM;
+  function pbpSel(){
+    var V=$('pbp-view'),h=$('pbp-hint'),r=ddPR.v;V.textContent='';h.hidden=false;h.textContent='Pasirinkite ratą, turą ir rungtynes, kad pamatytumėte žaidimo eigą.';
+    if(r===''){ddPT.set([],'Pirmiausia pasirinkite ratą');ddPT.dis(true);ddPT.r=null;ddPM.set([],'Pirmiausia pasirinkite turą');ddPM.dis(true);ddPM.r=null;return}
+    var TT=tours(+r+1);
+    if(ddPT.r!==r){ddPT.set(TT.map(function(x,i){var n=x.g.filter(function(g){return findM(x,g)}).length;return {v:String(i),t:x.t+' turas · '+fmtD(x.d)+(n?' ✓':'')}}),'Pasirinkite turą');ddPT.r=r;ddPT.dis(!TT.length);ddPM.r=null}
+    if(ddPT.v===''){ddPM.set([],'Pirmiausia pasirinkite turą');ddPM.dis(true);ddPM.r=null;return}
+    var x=TT[+ddPT.v],G=x.g.filter(function(g){return g[3]}),key=r+'/'+ddPT.v;
+    if(ddPM.r!==key){ddPM.set(G.map(function(g,i){var m=findM(x,g),sc='';if(m){var q=m.score.split(':');sc=' · '+(m.a===g[2]?q[0]+':'+q[1]:q[1]+':'+q[0])}return {v:String(i),t:g[2]+' – '+g[3]+sc,l:[tByName(g[2]),tByName(g[3])]}}),'Pasirinkite rungtynes');ddPM.r=key;ddPM.dis(!G.length)}
+    if(ddPM.v===''){return}
+    var g=G[+ddPM.v],m=findM(x,g);
+    if(!m){h.textContent='Šios rungtynės dar nesužaistos ('+fmtD(x.d)+', '+g[0]+'–'+g[1]+').';return}
+    if(!m.pbp){h.textContent='Šių rungtynių eiga dar neįrašyta. Rezultatas: '+m.a+' '+m.score+' '+m.b+'.';return}
+    h.hidden=true;pbpShow(m);
+  }
   function pbpList(){
-    var L=$('pbp-list'),V=$('pbp-view');L.textContent='';V.textContent='';
-    var M=MATCHES.filter(function(m){return m.sets});
-    if(!M.length){L.appendChild(el('p','cal-empty','Sužaistų rungtynių dar nėra.'));return}
-    M.forEach(function(m){
-      var b=el('button','pbp-m');b.type='button';b.setAttribute('aria-pressed','false');
-      [m.a,m.b].forEach(function(n,k){var w=el('span','mx-t');if(k){w.appendChild(el('span',null,n));w.appendChild(slot(tByName(n)))}else{w.appendChild(slot(tByName(n)));w.appendChild(el('span',null,n))}if(k){b.appendChild(el('b',null,m.score.replace(':',' : ')))}b.appendChild(w)});
-      b.addEventListener('click',function(){L.querySelectorAll('.pbp-m').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});pbpShow(m)});
-      L.appendChild(b);
-    });
+    if(!ddPR){ddPR=mkdd('dd-pr','Pasirinkite ratą',pbpSel);ddPT=mkdd('dd-pt','Pasirinkite turą',pbpSel);ddPM=mkdd('dd-pm','Pasirinkite rungtynes',pbpSel)}
+    ddPR.set(RATOPT,'Pasirinkite ratą');ddPT.r=null;ddPM.r=null;pbpSel();
   }
   function pbpShow(m){
     var V=$('pbp-view'),c=el('div','pbp-card'),top=el('div','pbp-top'),sc=m.score.split(':');V.textContent='';
