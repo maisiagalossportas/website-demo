@@ -678,8 +678,9 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
       <div class="lg-col"><h4>Taškai ir vietos</h4><div class="tbl-wrap" id="lg-stand"></div></div>
       <div class="pbp" id="pbp"><h4>Rungtynių eiga</h4><div class="pr-sel"><div class="dd-wrap"><span class="dd-lab">Ratas</span><div class="dd" id="dd-pr"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Pasirinkite ratą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div><div class="dd-wrap"><span class="dd-lab">Turas</span><div class="dd" id="dd-pt"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="dd-val">Pirmiausia pasirinkite ratą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div><div class="dd-wrap"><span class="dd-lab">Rungtynės</span><div class="dd" id="dd-pm"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="dd-val">Pirmiausia pasirinkite turą</span><span class="dd-arr" aria-hidden="true">&#9662;</span></button><ul class="dd-list" role="listbox" hidden></ul></div></div></div><p class="pr-hint" id="pbp-hint">Pasirinkite ratą, turą ir rungtynes, kad pamatytumėte žaidimo eigą.</p></div>
       <div class="lg-rules"><h5>Kaip skaičiuojama</h5><ul>
-<li><b>Turnyriniai taškai:</b> pergalė – 2 taškai, pralaimėjimas – 1 taškas, neatvykusi komanda – 0 taškų.</li>
-<li><b>Vienodas taškų skaičius:</b> aukščiau eina komanda, turinti daugiau laimėtų padavimų.</li>
+<li><b>Turnyriniai taškai:</b> pergalė – 2 taškai, pralaimėjimas – 1 taškas.</li>
+<li><b>Neatvykus komandai:</b> ji gauna 0 taškų ir 0 padavimų, o varžovė – 2 taškus ir 50 laimėtų padavimų.</li>
+<li><b>Vienodas taškų skaičius:</b> aukščiau eina komanda, turinti daugiau laimėtų padavimų. Jei ir padavimų skaičius vienodas, komandos rikiuojamos pagal abėcėlę.</li>
 <li><b>Laimėti padavimai</b> sumuojami tik iš 1 ir 2 seto. Trečio (papildomo) seto padavimai nesumuojami.</li>
 <li><b>Riba – 25:</b> jei sete surinkta daugiau nei 25 taškai, sumuojama tik iki 25. Pvz., setas baigėsi 27:25 – abiem komandoms įskaitoma po 25; setas 28:30 – taip pat po 25.</li>
 </ul></div>
@@ -1204,7 +1205,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
   /* Rezultatai. Eilutė: {r:ratas,d:'MMMM-MM-DD',a:'1 komanda',b:'2 komanda',sets:[[a taškai,b taškai],...]}.
      Jei komanda neatvyko: {r:1,d:'...',a:'...',b:'...',neatvyko:'komandos pavadinimas'}.
      Turnyriniai taškai, rezultatas ir laimėti padavimai skaičiuojami automatiškai:
-     pergalė – 2 tšk., pralaimėjimas – 1 tšk., neatvykimas – 0 tšk.;
+     pergalė – 2 tšk., pralaimėjimas – 1 tšk., neatvykimas – 0 tšk. (varžovė gauna 2 tšk. ir 50 padavimų);
      padavimai sumuojami tik iš 1 ir 2 seto, kiekviename sete ne daugiau nei 25. */
   var MATCHES=[
     {r:1,d:'2026-12-05',a:'ERIKA',b:'VIENO SETO ŽAIDĖJAI',sets:[[25,14],[25,10]],start:'11:02',dur:28,sdur:[13,13],
@@ -1214,13 +1215,18 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
     {r:1,d:'2026-12-05',a:'SK AVE.KO.',b:'KIPSTA',sets:[[25,8],[25,21]],start:'13:13',dur:30,sdur:[10,17],
       pbp:['aaaaaabaaaababaaaaaaababaaabaabba','abbaabbabaaaababaabbabaabbaabbabbAbaaababbabaaa']},
     {r:1,d:'2026-12-05',a:'DREAM TEAM',b:'SIFO',sets:[[25,19],[25,12]],start:'14:01',dur:30,sdur:[16,12],
-      pbp:['baaaabbabbbabbabaaaabaababaabaaaababbaabbaba','aabaabaaaaababbaaababaaaaaabbbaaababa']}
+      pbp:['baaaabbabbbabbabaaaabaababaabaaaababbaabbaba','aabaabaaaaababbaaababaaaaaabbbaaababa']},
+    {r:1,d:'2026-12-12',a:'VIENO SETO ŽAIDĖJAI',b:'SUDERVĖ',sets:[[17,25],[18,25]],start:'11:13',dur:35,sdur:[18,15],
+      pbp:['abbababbbaabaabaabbbbaaababbabbbbabbbAababb','abbababbaabbbaaabbbaaaabbbbbabbabbAaaaabbbbb']},
+    {r:1,d:'2026-12-12',a:'SIFO',b:'KIPSTA',neatvyko:'KIPSTA'},
+    {r:1,d:'2026-12-12',a:'ERIKA',b:'DREAM TEAM',sets:[[25,16],[18,25],[15,13]],start:'13:08',dur:42,sdur:[13,14,11],
+      pbp:['abababaabaaababbabaababaaaababaabbaabaaba','ababbbbbababaabbaabbababbbaabbabbbaaabbabab','aabababbabaaabbbabbaabaabAbaa']}
   ];
   /* Rungtynių eiga (pbp): kiekvienam setui eilutė, kur a – taškas 1 komandai, b – taškas 2 komandai,
      A / B – minutės pertraukėlė (1 / 2 komandos), ? – likusi seto dalis nežinoma. */
   var CAP=25;
   MATCHES.forEach(function(m){
-    if(m.neatvyko){var bw=m.neatvyko===m.a;m.score=bw?'0:2':'2:0';m.pa=bw?0:2;m.pb=bw?2:0;m.wa=0;m.wb=0;return}
+    if(m.neatvyko){var bw=m.neatvyko===m.a;m.score=bw?'0:2':'2:0';m.pa=bw?0:2;m.pb=bw?2:0;m.wa=bw?0:2*CAP;m.wb=bw?2*CAP:0;return}
     var x=0,y=0,wa=0,wb=0;
     (m.sets||[]).forEach(function(s,i){if(s[0]>s[1]){x++}else if(s[1]>s[0]){y++}if(i<2){wa+=Math.min(s[0],CAP);wb+=Math.min(s[1],CAP)}});
     m.score=x+':'+y;m.pa=x>y?2:1;m.pb=y>x?2:1;m.wa=wa;m.wb=wb;
@@ -1255,7 +1261,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
       if(s.t.n===m.a){s.p+=m.pa||0;s.w+=m.wa||0}
       if(s.t.n===m.b){s.p+=m.pb||0;s.w+=m.wb||0}
     })});
-    S.sort(function(a,b){return b.p-a.p||b.w-a.w||a.i-b.i});
+    S.sort(function(a,b){return b.p-a.p||b.w-a.w||a.t.n.localeCompare(b.t.n,'lt')});
     var t=el('table','lg-t'),th=el('thead'),h=el('tr'),tb=el('tbody');
     ['Vieta','Komanda','Taškai','Laimėti padavimai'].forEach(function(x){h.appendChild(el('th',null,x))});
     th.appendChild(h);t.appendChild(th);
@@ -1359,10 +1365,11 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
     if(ddPT.r!==r){ddPT.set(TT.map(function(x,i){var n=x.g.filter(function(g){return findM(x,g)}).length;return {v:String(i),t:x.t+' turas · '+fmtD(x.d)+(n?' ✓':'')}}),'Pasirinkite turą');ddPT.r=r;ddPT.dis(!TT.length);ddPM.r=null}
     if(ddPT.v===''){ddPM.set([],'Pirmiausia pasirinkite turą');ddPM.dis(true);ddPM.r=null;return}
     var x=TT[+ddPT.v],G=x.g.filter(function(g){return g[3]}),key=r+'/'+ddPT.v;
-    if(ddPM.r!==key){ddPM.set(G.map(function(g,i){var m=findM(x,g),sc='';if(m){var q=m.score.split(':');sc=' · '+(m.a===g[2]?q[0]+':'+q[1]:q[1]+':'+q[0])}return {v:String(i),t:g[2]+' – '+g[3]+sc,l:[tByName(g[2]),tByName(g[3])]}}),'Pasirinkite rungtynes');ddPM.r=key;ddPM.dis(!G.length)}
+    if(ddPM.r!==key){ddPM.set(G.map(function(g,i){var m=findM(x,g),sc='';if(m){var q=m.score.split(':');sc=' · '+(m.a===g[2]?q[0]+':'+q[1]:q[1]+':'+q[0])+(m.neatvyko?' ('+m.neatvyko+' neatvyko)':'')}return {v:String(i),t:g[2]+' – '+g[3]+sc,l:[tByName(g[2]),tByName(g[3])]}}),'Pasirinkite rungtynes');ddPM.r=key;ddPM.dis(!G.length)}
     if(ddPM.v===''){return}
     var g=G[+ddPM.v],m=findM(x,g);
     if(!m){h.textContent='Šios rungtynės dar nesužaistos ('+fmtD(x.d)+', '+g[0]+'–'+g[1]+').';return}
+    if(m.neatvyko){h.textContent=m.neatvyko+' neatvyko. Pergalė be žaidimo atiteko '+(m.neatvyko===m.a?m.b:m.a)+' (2 taškai ir 50 laimėtų padavimų).';return}
     if(!m.pbp){h.textContent='Šių rungtynių eiga dar neįrašyta. Rezultatas: '+m.a+' '+m.score+' '+m.b+'.';return}
     h.hidden=true;pbpShow(m);var V=$('pbp-view');setTimeout(function(){V.scrollIntoView({behavior:'smooth',block:'nearest'})},50);
   }
