@@ -263,6 +263,12 @@ a.pt-card:hover,a.pt-card:focus-visible{border-color:var(--green);box-shadow:0 8
 .pt-logo img{position:absolute;left:14px;top:14px;width:calc(100% - 28px);height:calc(100% - 28px);max-width:none;object-fit:contain}
 .pt-card span{padding:12px 14px;font-weight:700;font-size:15px;text-align:center;line-height:1.3;border-top:1px solid var(--line);flex:1;display:grid;place-items:center}
 dialog.lg-dialog{width:min(1120px,calc(100vw - 32px))}
+.lg-spon{margin-left:auto;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;flex:none;transition:border-color .2s,box-shadow .2s}
+.lg-spon:hover{border-color:var(--green);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.lg-spon small{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4f6657;line-height:1.25;white-space:nowrap}
+.dlg-head .lg-spon img{width:64px;height:64px;border-radius:0}
+.lg-dialog .lg-spon+.dlg-x{margin-left:0}
+@media (max-width:560px){.lg-dialog .dlg-head{flex-wrap:wrap;row-gap:12px}.lg-dialog .dlg-head>div:first-child{flex:1 1 calc(100% - 60px);min-width:0}.lg-spon{order:3;margin-left:0}.dlg-head .lg-spon img{width:52px;height:52px}}
 .mxd{display:grid;gap:8px;margin:14px 0 0}
 .mxd .mx-note{margin:0 0 4px;font-weight:800;color:var(--green-d)}
 .mx-g{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -292,6 +298,12 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 .venue-tx em{display:block;margin-top:6px;color:var(--green-d);font-style:normal;font-weight:600}
 .venue .btn.sm{margin-top:0;text-decoration:none}
 .lg-poster{display:block;width:100%;height:auto;border-radius:14px}
+.brite-can{justify-self:center;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,32px);text-decoration:none;padding:6px 0}
+.brite-can img{display:block;width:auto;height:96px;transform-origin:50% 85%;animation:canshake 1.6s ease-in-out infinite}
+.brite-can img.r{animation-delay:-.8s}
+.brite-can span{font-weight:800;font-size:clamp(24px,5vw,34px);letter-spacing:.06em;color:var(--ink);line-height:1}
+.brite-can:hover span{color:var(--green-d)}
+@keyframes canshake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
 .lg-top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 .lg-top p{margin:0}.lg-top a{color:var(--green-d)}
 .lg-top .lg-sched{color:var(--green);font-weight:800;font-size:20px;text-decoration:underline}
@@ -610,6 +622,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
       <p>Dėkojame visiems, kurie bendradarbiauja su mumis ir kartu kuria Maišiagalos sportą.</p>
       <div class="pt-grid">
         <a class="pt-card" href="https://www.facebook.com/groups/531083190043479/" target="_blank" rel="noopener noreferrer" aria-label="Bokso klubas „Olimpinis ringas“ – atidaryti svetainę"><div class="pt-logo"><img src="images/foto-026.webp" alt="Bokso klubas „Olimpinis ringas“" loading="lazy"></div><span>Bokso klubas „Olimpinis ringas“</span></a>
+        <a class="pt-card" href="https://britedrinks.com/en-lt" target="_blank" rel="noopener noreferrer" aria-label="Brite – atidaryti svetainę"><div class="pt-logo"><img src="images/brite.webp" alt="Brite" loading="lazy"></div><span>Brite</span></a>
         <a class="pt-card" href="https://fktransinvest.lt/" target="_blank" rel="noopener noreferrer" aria-label="FA „TransINVEST“ – atidaryti svetainę"><div class="pt-logo"><img src="images/foto-025.webp" alt="FA „TransINVEST“" loading="lazy"></div><span>FA „TransINVEST“</span></a>
         <a class="pt-card" href="https://www.facebook.com/profile.php?id=61587112262065" target="_blank" rel="noopener noreferrer" aria-label="FK GRAKAI – atidaryti svetainę"><div class="pt-logo"><img src="images/foto-027.webp" alt="FK GRAKAI" loading="lazy"></div><span>FK GRAKAI</span></a>
         <a class="pt-card" href="https://www.ldkalgirdo.vilniausr.lm.lt/" target="_blank" rel="noopener noreferrer" aria-label="Lietuvos Maišiagalos Didižiojo kunigaikščio Algirdos gimnazija – atidaryti svetainę"><div class="pt-logo"><img src="images/foto-028.webp" alt="Lietuvos Maišiagalos Didižiojo kunigaikščio Algirdos gimnazija" loading="lazy"></div><span>Lietuvos Maišiagalos Didižiojo kunigaikščio Algirdos gimnazija</span></a>
@@ -655,9 +668,10 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
 </dialog>
 
 <dialog class="team-dialog lg-dialog" id="lg-dialog" aria-labelledby="lg-title">
-  <div class="dlg-head"><div><h3 id="lg-title">MIX Tinklinio lygos 3-asis sezonas</h3><p>Pradžia: 2026 m. gruodžio 5 d.</p></div><button type="button" class="dlg-x" id="lg-close" aria-label="Uždaryti">&times;</button></div>
+  <div class="dlg-head"><div><h3 id="lg-title">MIX Tinklinio lygos 3-asis sezonas</h3><p>Pradžia: 2026 m. gruodžio 5 d.</p></div><a class="lg-spon" href="https://britedrinks.com/en-lt" target="_blank" rel="noopener noreferrer" aria-label="Lygos partneris Brite – atidaryti svetainę"><small>Lygos<br>partneris</small><img src="images/brite.webp" alt="Brite" width="96" height="96"></a><button type="button" class="dlg-x" id="lg-close" aria-label="Uždaryti" autofocus>&times;</button></div>
   <div class="dlg-body">
     <img class="lg-poster" id="lg-poster" src="" alt="MIX tinklinio lyga – 3 sezonas, gruodžio 5 d.">
+    <a class="brite-can" href="https://britedrinks.com/en-lt" target="_blank" rel="noopener noreferrer" aria-label="Brite gėrimai – atidaryti svetainę"><img src="images/brite-can.webp" alt="" width="300" height="701"><span>BRITE</span><img class="r" src="images/brite-can.webp" alt="" width="300" height="701"></a>
     <div class="lg-top">
       <p>Registracija telefonu <a href="tel:+37067617381">+370 676 17381</a> arba paštu <a href="mailto:maisiagalossportas@gmail.com">maisiagalossportas@gmail.com</a></p>
       <div><a href="#" class="lg-sched" id="lg-sched">Tvarkaraštis</a></div>
