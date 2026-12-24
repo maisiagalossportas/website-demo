@@ -963,6 +963,19 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
     {date:'2027-07-23',end:'2027-07-25',title:'Maišiagalos žaidynės 2027',cat:'bend',desc:D},
     {date:'2027-10-02',title:'Maišiagalos 3×3 krepšinio lyga',cat:'kre',desc:D}
   ];
+  /* MSTR tinklinio varžybos. Eilutė: [data, laikas, namų komanda, svečių komanda, vieta] */
+  var MSG='Vilniaus g. 15A, Maišiagala';
+  [
+    ['2027-01-17','15:00','MSTR','Only Outs',MSG],
+    ['2027-01-29','18:00','Quantum','MSTR','Savanorių pr. 178B, Vilnius'],
+    ['2027-02-07','15:00','MSTR','TK Apaštalai',MSG],
+    ['2027-02-09','19:00','TK Fenix','MSTR','Trampolio g. 5, Vilnius'],
+    ['2027-02-21','15:00','MSTR','TK Lavoriškės',MSG],
+    ['2027-03-07','17:00','TK Mostiškės','MSTR','Mokyklos g. 36, Mostiškės']
+  ].forEach(function(m){
+    var tt=m[2]+' – '+m[3];
+    E.push({date:m[0],title:tt,cat:'tin',time:m[1],place:m[4],map:1,fr:{label:'Tinklinio varžybos',t:m[1],a:m[2],b:m[3]},desc:'Tinklinio varžybos: '+tt+' ('+m[1]+'), '+m[4]+'.'});
+  });
   window.MIXSCHED.forEach(function(x){
     var gs=x.g,tt=x.fin?'TINKLINIO MIX LYGOS ATKRENTAMOSIOS – FINALAS (TOP 4)':'TINKLINIO MIX LYGOS '+x.r+' RATO '+x.t+' TURAS';
     E.push({date:x.d,title:tt,cat:'tin',time:gs[0][0]+'–'+gs[gs.length-1][1],mix:x,
@@ -970,7 +983,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
   });
   /* Futbolo 7x7 lygos E grupės tvarkaraštis (šaltinis: vilniausfutbolas.lt). Eilutė: [data, laikas, turas, namų komanda, svečių komanda] */
   var FKURL='https://www.vilniausfutbolas.lt/komanda/FK-Biciuliai-MS/559/3/37',FKLOGO='https://www.vilniausfutbolas.lt/uploads/_sfl.lt/teams/';
-  var FT={'Airball agency':[0,'images/airball_agency.jpg'],'MSKR':[0,'images/foto-009.webp'],'Bičiuliai MS':[559,'images/foto-006.webp'],'FK Skipis':[563],'FC WW':[555],'Kampinis':[556],'FC Klynas':[560],'Internacionalas':[56],'Partizanas-GV':[466],'Qarabaq':[561],'Tiki-Taka':[557],'Eksperimentas':[558],'Antracitas':[562],'Ekipažas':[564]};
+  var FT={'Airball agency':[0,'images/airball_agency.jpg'],'MSKR':[0,'images/foto-009.webp'],'MSTR':[0,'images/foto-007.webp'],'Only Outs':[0,'images/logo-vve-only-outs.webp'],'Quantum':[0,'images/logo-vve-quantum.webp'],'TK Apaštalai':[0,'images/logo-vve-apastalai.webp'],'TK Fenix':[0,'images/logo-vve-fenix.webp'],'TK Lavoriškės':[0,'images/logo-vve-lavoriskes.webp'],'TK Mostiškės':[0,'images/logo-vve-mostiskes.webp'],'Bičiuliai MS':[559,'images/foto-006.webp'],'FK Skipis':[563],'FC WW':[555],'Kampinis':[556],'FC Klynas':[560],'Internacionalas':[56],'Partizanas-GV':[466],'Qarabaq':[561],'Tiki-Taka':[557],'Eksperimentas':[558],'Antracitas':[562],'Ekipažas':[564]};
   var FM=[
     ['2026-12-06','16:01',1,'FK Skipis','Bičiuliai MS'],['2026-12-06','16:42',1,'FC WW','Bičiuliai MS'],
     ['2026-12-13','17:33',2,'Bičiuliai MS','Kampinis'],['2026-12-13','18:13',2,'Bičiuliai MS','FC Klynas'],
@@ -1037,7 +1050,7 @@ dialog.sc-dialog{width:min(760px,calc(100vw - 32px))}
       a.appendChild(el('span','evtag',c[0]));a.appendChild(el('h3','evt',ev.title));
       [['Data',rng(ev)],['Laikas',ev.time],['Vieta',ev.place]].forEach(function(r){if(r[1]){dl.appendChild(el('dt',null,r[0]));dl.appendChild(el('dd',null,r[1]))}});
       a.appendChild(dl);if(ev.fut){a.appendChild(futDay(ev.fut))}else if(ev.mix&&window.MIXDAY){a.appendChild(window.MIXDAY(ev.mix));a.appendChild(venueNode())}else if(ev.fr){a.appendChild(frDay(ev.fr))}else{a.appendChild(el('p',null,ev.desc))}
-      var bt=el('div','evbtn');var f=el('a','btn sm','Facebook grupė');f.href='https://www.facebook.com/groups/1352681309700929/';f.target='_blank';f.rel='noopener noreferrer';bt.appendChild(f);if(ev.fut){var mi=el('a','btn sm','Daugiau informacijos');mi.href=FKURL;mi.target='_blank';mi.rel='noopener noreferrer';bt.appendChild(mi);var fl=el('a','btn sm','Susisiekti dėl dalyvavimo');fl.href='#kontaktai';fl.addEventListener('click',function(){dlg.close()});bt.appendChild(fl);a.appendChild(bt);body.appendChild(a);return}if(ev.mix){var sb=el('button','btn sm','Visas tvarkaraštis');sb.type='button';sb.addEventListener('click',function(){dlg.close();if(window.MIXSC){window.MIXSC()}});bt.appendChild(sb)}var l=el('a','btn sm','Susisiekti dėl dalyvavimo');l.href='#kontaktai';l.addEventListener('click',function(){dlg.close()});bt.appendChild(l);a.appendChild(bt);
+      var bt=el('div','evbtn');var f=el('a','btn sm','Facebook grupė');f.href='https://www.facebook.com/groups/1352681309700929/';f.target='_blank';f.rel='noopener noreferrer';bt.appendChild(f);if(ev.fut){var mi=el('a','btn sm','Daugiau informacijos');mi.href=FKURL;mi.target='_blank';mi.rel='noopener noreferrer';bt.appendChild(mi);var fl=el('a','btn sm','Susisiekti dėl dalyvavimo');fl.href='#kontaktai';fl.addEventListener('click',function(){dlg.close()});bt.appendChild(fl);a.appendChild(bt);body.appendChild(a);return}if(ev.mix){var sb=el('button','btn sm','Visas tvarkaraštis');sb.type='button';sb.addEventListener('click',function(){dlg.close();if(window.MIXSC){window.MIXSC()}});bt.appendChild(sb)}if(ev.map){var mp=el('a','btn sm','Kaip nuvykti?');mp.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ev.place);mp.target='_blank';mp.rel='noopener noreferrer';bt.appendChild(mp)}var l=el('a','btn sm','Susisiekti dėl dalyvavimo');l.href='#kontaktai';l.addEventListener('click',function(){dlg.close()});bt.appendChild(l);a.appendChild(bt);
       body.appendChild(a);
     });
     if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}
